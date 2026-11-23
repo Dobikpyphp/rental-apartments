@@ -74,8 +74,6 @@ class AdminController extends Controller
 
     public function store(Request $request)
     {
-        // dd($request->all());
-
         $validated = $request->validate(
             [
                 'title'           => 'required|max:255',
@@ -138,7 +136,7 @@ class AdminController extends Controller
     {
         $image = Image::findOrFail($id);
 
-        // ✅ Проверяем, что изображение привязано к квартире
+        // Проверяем, что изображение привязано к квартире
         if (!$image->apartment) {
             return back()->with('error', 'Изображение не найдено или уже удалено.');
         }

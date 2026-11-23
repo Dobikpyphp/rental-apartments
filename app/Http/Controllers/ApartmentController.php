@@ -56,6 +56,7 @@ class ApartmentController extends Controller
             })
             ->orderBy('created_at', 'desc') //Что делает: Сортирует результат. desc (Descending): По убыванию. То есть самые свежедобавленные квартиры (с самой поздней датой создания) будут первыми в списке.
             ->get(); //Метод ->get() — это команда «Огонь!». Только в этот момент Laravel отправляет итоговый, собранный SQL-запрос в базу данных MySQL и возвращает результат в виде коллекции объектов.
+        // ->paginate(3); //
 
         return view('apartments.index', compact('apartments'));
     }
@@ -81,6 +82,12 @@ class ApartmentController extends Controller
 
         return view('apartments.show', compact('apartment', 'blockedDates'));
     }
+
+    // public function about()
+    // {
+    //     $apartments = Apartment::where('active', true)->get();
+    //     return view('pages.about', compact('apartments'));
+    // }
 
     public function exportIcal(Apartment $apartment)
     {

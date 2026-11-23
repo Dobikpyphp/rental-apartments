@@ -66,12 +66,18 @@
 
         <!-- Футер -->
         <footer class="py-8 text-center text-gray-400 text-sm">
+            <div class="mb-4 space-x-4">
+                <a href="{{ route('pages.about') }}" class="hover:text-gray-600">О нас</a>
+                <a href="{{ route('pages.terms') }}" class="hover:text-gray-600">Соглашение</a>
+                <a href="{{ route('pages.rules') }}" class="hover:text-gray-600">Правила</a>
+            </div>
             &copy; {{ date('Y') }} Сдача квартир посуточно. Все права защищены.
         </footer>
     </div>
 
     <!-- Скрипты -->
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=32bc52bb-f4d1-4d07-b3b0-e819f4ae7cf1&lang=ru_RU" type="text/javascript"></script>
     @stack('scripts')
 </body>
 

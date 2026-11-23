@@ -138,6 +138,10 @@
         @endforelse
     </div>
 </section>
+<!-- {{-- Пагинация 
+<div class="mt-8">
+    {{ $apartments->withQueryString()->links() }}
+</div> --}} -->
 @endsection
 @push('scripts')
 <script>

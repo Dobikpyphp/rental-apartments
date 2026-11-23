@@ -49,7 +49,7 @@
                 </div>
             </div>
 
-            @if($booking->status == 'pending')
+            @if($booking->status == 'pending' && $booking->source === 'site')
             <div class="flex gap-2 mt-2">
                 <!-- Кнопка оплаты -->
                 <form action="{{ route('bookings.pay', $booking->id) }}" method="POST" class="flex-1">

@@ -20,8 +20,6 @@ class BookingController extends Controller
 {
     public function store(Request $request)
     {
-        // Log::info('Booking store called', ['data' => $request->all()]);
-        // throw new \Exception('Тестовая ошибка');
         // 1. Валидация
         $validated = $request->validate([
             'apartment_id' => 'required|integer|exists:apartments,id', // exists проверяет, есть ли такая квартира в БД
@@ -79,6 +77,7 @@ class BookingController extends Controller
                         'check_out'    => $checkOut,
                         'total_price'  => $totalPrice,
                         'status'       => 'pending',
+                        'source'       => 'site',
                     ]);
                 }
             );
@@ -167,6 +166,11 @@ class BookingController extends Controller
         // 1. Проверяем, что бронь принадлежит текущему пользователю
         if ($booking->user_id !== Auth::id()) {
             return back()->with('error', 'Вы не можете оплатить чужую бронь!');
+        }
+
+        //Проверка source
+        if ($booking->source !== 'site') {
+            return back()->with('error', 'Эта бронь управляется в RealtyCalendar и не может быть оплачена здесь.');
         }
 
         // 2. Проверяем, что бронь ещё не оплачена
