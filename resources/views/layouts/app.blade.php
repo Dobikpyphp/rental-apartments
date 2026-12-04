@@ -16,6 +16,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <!-- Flatpickr CSS (для нашего будущего календаря) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
 
     <style>
         /* Добавляем несколько глобальных улучшений, которые сложно сделать через Tailwind */
@@ -78,7 +79,9 @@
     <!-- Скрипты -->
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script src="https://api-maps.yandex.ru/2.1/?apikey=32bc52bb-f4d1-4d07-b3b0-e819f4ae7cf1&lang=ru_RU" type="text/javascript"></script>
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
     @stack('scripts')
+
 </body>
 
 </html>

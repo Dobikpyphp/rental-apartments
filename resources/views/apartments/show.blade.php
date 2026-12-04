@@ -23,7 +23,11 @@
             {{-- Главное фото --}}
             <div class="col-span-2 row-span-2 relative">
                 @if($apartment->images->first())
-                <img src="{{ Storage::url($apartment->images->first()->path) }}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500 cursor-pointer">
+                <a href="{{ Storage::url($apartment->images->first()->path) }}"
+                    class="glightbox block w-full h-full"
+                    data-gallery="apartment">
+                    <img src="{{ Storage::url($apartment->images->first()->path) }}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500 cursor-pointer">
+                </a>
                 @else
                 <div class="w-full h-full bg-gray-200 flex items-center justify-center text-gray-400">Нет фото</div>
                 @endif
@@ -32,7 +36,11 @@
             {{-- Дополнительные фото --}}
             @foreach($apartment->images->slice(1) as $image)
             <div class="relative overflow-hidden">
-                <img src="{{ Storage::url($image->path) }}" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500 cursor-pointer">
+                <a href="{{ Storage::url($image->path) }}"
+                    class="glightbox block w-full h-full"
+                    data-gallery="apartment">
+                    <img src="{{ Storage::url($image->path) }}" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500 cursor-pointer">
+                </a>
             </div>
             @endforeach
         </div>
@@ -262,5 +270,18 @@
             }
         });
     }
+</script>
+@endpush
+
+@push('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const lightbox = GLightbox({
+            selector: '.glightbox',
+            touchNavigation: true,
+            loop: true,
+            autoplayVideos: false,
+        });
+    });
 </script>
 @endpush

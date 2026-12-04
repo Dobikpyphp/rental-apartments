@@ -15,13 +15,20 @@
     {{-- Карта с адресами квартир --}}
     <section class="py-12">
         <h2 class="text-3xl font-bold text-gray-900 mb-6">Наши квартиры на карте</h2>
-        <div id="map" data-apartments="{{ json_encode($apartments->map(fn($a) => [
-         'address' => $a->address,
-         'lat' => $a->latitude ?? 60.7200,
-         'lng' => $a->longitude ?? 114.9190,
-         'title' => $a->title,
-         'price' => $a->price_per_night,
-     ])) }}" style="width: 100%; height: 500px; border-radius: 16px;"></div>
+        <div id="map" data-apartments="{{ json_encode($apartments->map(function ($group, $coords) {
+        $first = $group->first();
+        $titles = $group->pluck('title')->implode(' / ');
+        $prices = $group->pluck('price_per_night')->implode(' / ');
+        
+        return [
+            'address' => $first->address,
+            'lat' => $first->latitude,
+            'lng' => $first->longitude,
+            'title' => $titles,
+            'price' => $prices,
+            'count' => $group->count(),
+        ];
+    })->values()) }}" style="width: 100%; height: 500px; border-radius: 16px;"></div>
     </section>
 
     @push('scripts')
@@ -44,13 +51,14 @@
                 const placemark = new ymaps.Placemark(
                     [apt.lat, apt.lng], {
                         balloonContent: `
-                        <div style="font-family: Arial, sans-serif; padding: 8px;">
-                            <strong style="font-size: 14px;">${apt.title}</strong><br>
-                            <span style="color: #666; font-size: 12px;">${apt.address}</span><br>
-                            <span style="color: #4f46e5; font-weight: bold; font-size: 14px;">
-                                ${apt.price.toLocaleString()} ₽ / сутки
-                            </span>
-                        </div>
+                            <div style="font-family: Arial, sans-serif; padding: 8px;">
+                                <strong style="font-size: 14px;">${apt.title}</strong><br>
+                                <span style="color: #666; font-size: 12px;">${apt.address}</span><br>
+                                <span style="color: #4f46e5; font-weight: bold; font-size: 14px;">
+                                    ${apt.price} ₽ / сутки
+                                </span>
+                                ${apt.count > 1 ? `<br><span style="color: #999; font-size: 11px;">${apt.count} квартиры в этом доме</span>` : ''}
+                            </div>
                     `,
                         hintContent: apt.title
                     }, {

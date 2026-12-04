@@ -26,6 +26,10 @@
                     <x-nav-link :href="route('my.bookings')" :active="request()->routeIs('my.bookings')">
                         {{ __('Мои брони') }}
                     </x-nav-link>
+
+                    <x-nav-link :href="route('pages.about')" :active="request()->routeIs('pages.about')">
+                        {{ __('О нас') }}
+                    </x-nav-link>
                     @endauth
 
                     <!-- ПРАВКА ТУТ: Ссылки для админа (только если пользователь ИМЕЕТ РОЛЬ админа) -->

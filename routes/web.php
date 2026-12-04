@@ -134,7 +134,11 @@ Route::get('/about', function () {
     $apartments = \App\Models\Apartment::where('active', true)
         ->whereNotNull('latitude')
         ->whereNotNull('longitude')
-        ->get();
+        ->get()
+        ->groupBy(function ($apartment) {
+            return $apartment->latitude . ',' . $apartment->longitude;
+        });
+
     return view('pages.about', compact('apartments'));
 })->name('pages.about'); // О нас/Контакты
 
