@@ -3,6 +3,10 @@
 @section('title', 'Мои бронирования')
 
 @section('content')
+<x-breadcrumbs :items="[
+    ['label' => 'Главная', 'url' => route('apartments.index')],
+    ['label' => 'Мои брони', 'url' => ''],
+]" />
 <div class="flex justify-between items-center mb-8">
     <div>
         <h1 class="text-3xl font-extrabold text-gray-900">Мои поездки</h1>

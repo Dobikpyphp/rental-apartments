@@ -3,6 +3,10 @@
 @section('title', 'О нас')
 
 @section('content')
+<x-breadcrumbs :items="[
+    ['label' => 'Главная', 'url' => route('apartments.index')],
+    ['label' => 'О нас', 'url' => ''],
+]" />
 <div class="max-w-4xl mx-auto py-12">
     <h1 class="text-4xl font-extrabold text-gray-900 mb-6">О нас</h1>
 
